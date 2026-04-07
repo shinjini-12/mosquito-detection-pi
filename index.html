@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mosquito Detection for Disease Prevention</title>
+  <style>
+    :root {
+      --bg-light: #f0f7ff;
+      --bg-dark: #1a3366;
+      --primary: #0066cc;
+      --accent: #ff9800;
+      --success: #4caf50;
+      --text-dark: #2c3e50;
+      --text-light: #f0f2f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, var(--bg-dark), #004080);
+      color: var(--text-light);
+      border-radius: 15px 15px 0 0;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .intro {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      border-left: 6px solid #0066cc;
+    }
+
+    .intro h2 {
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .intro p {
+      margin-bottom: 12px;
+    }
+
+    .intro small {
+      font-size: 0.9rem;
+      color: #7f8c8d;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      border-top: 4px solid var(--primary);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      color: #555;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 12px;
+      border: 2px solid #e0e0e0;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0066cc 0%, #004080 100%);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-large {
+      padding: 18px 50px;
+      font-size: 1.2rem;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>🩺 Mosquito Detection for Disease Prevention</h1>
+      <p>Identify mosquito species and understand their disease risks with AI‑powered detection.</p>
+    </header>
+
+    <div class="intro">
+      <h2>Why mosquito detection matters</h2>
+      <p>
+        Mosquitoes are one of the deadliest animals on Earth. They transmit a wide range of serious diseases that affect millions of people every year.
+        Early identification of mosquito species can help in targeted prevention and rapid public‑health responses.
+      </p>
+      <p>
+        Common diseases spread by mosquitoes include <strong>Dengue, Malaria, Zika, Chikungunya, West Nile virus, and Filariasis</strong>.
+        These illnesses lead to high fever, joint pain, severe fatigue, and in some cases, can be fatal if not treated in time.
+      </p>
+      <small>Note: This tool is for educational and awareness purposes only and does not replace medical diagnosis.</small>
+    </div>
+
+    <div class="features">
+      <div class="card">
+        <h3>📸 Mosquito Image Classifier</h3>
+        <p>
+          Upload a picture of a mosquito and get a species classification with a comparison graph showing how likely each species is.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📜 Disease Information</h3>
+        <p>
+          Learn about major mosquito vectors such as <b>Aedes aegypti, Culex quinquefasciatus,</b> and <b>Anopheles stephensi</b>,
+          and the diseases they spread.
+        </p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="./detect-mosquito.html" class="btn btn-primary btn-large">
+        Identify Mosquito Species
+      </a>
+      <a href="./mosquito-diseases.html" class="btn btn-outline btn-large">
+        Learn About Mosquito Species & Diseases
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 Mosquito Detection for Disease Prevention &nbsp;•&nbsp;
+    <small>Technical project for awareness and education</small>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identify Mosquito Species</title>
+  <style>
+    :root {
+      --bg-light: #f0f7ff;
+      --bg-dark: #1a3366;
+      --primary: #0066cc;
+      --accent: #ff9800;
+      --success: #4caf50;
+      --danger: #e74c3c;
+      --text-dark: #2c3e50;
+      --text-light: #f0f2f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 20px;
+      background: linear-gradient(135deg, var(--bg-dark), #004080);
+      color: var(--text-light);
+      border-radius: 15px 15px 0 0;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    .breadcrumb {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .capture-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    #camera-box {
+      width: 100%;
+      max-width: 550px;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    #video {
+      width: 100%;
+      border-radius: 10px;
+      border: 4px solid #4CAF50;
+    }
+
+    #capture-btn {
+      margin-top: 20px;
+      padding: 14px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 25px;
+      border: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+      transition: all 0.3s;
+    }
+
+    #capture-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(102,126,234,0.5);
+    }
+
+    .results-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .result-image {
+      display: block;
+      max-width: 100%;
+      border-radius: 10px;
+      border: 2px solid #e0e0e0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .result-info {
+      margin-top: 15px;
+      font-size: 1.05rem;
+      color: #444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="breadcrumb">
+      <a href="./index.html">← Back to Home</a>
+    </div>
+
+    <header>
+      <h1>🌤️ Identify Mosquito Species</h1>
+      <p>Point your camera at a mosquito, press CAPTURE, and get a species prediction.</p>
+    </header>
+
+    <div class="capture-section">
+
+      <div id="camera-box">
+        <video id="video" autoplay playsinline></video>
+      </div>
+
+      <br />
+      <button id="capture-btn">📸 CAPTURE MOSQUITO</button>
+
+    </div>
+
+    <!-- Results section -->
+    <div class="results-section">
+      <h2>Results</h2>
+
+      <div class="results-grid">
+        <div>
+          <h3>Mosquito Detection</h3>
+          <img id="mosquito-img" class="result-image" src="" alt="Detected mosquito with green box" />
+        </div>
+        <div>
+          <h3>Species Comparison</h3>
+          <img id="graph-img" class="result-image" src="" alt="Species comparison graph" />
+        </div>
+      </div>
+
+      <div class="result-info" id="result-info">
+        <p>Click CAPTURE to analyze the mosquito.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 Mosquito Detection for Disease Prevention &nbsp;•&nbsp;
+    <small>Results powered by your Colab model</small>
+  </footer>
+
+  <script>
+    const video = document.getElementById('video');
+    const captureBtn = document.getElementById('capture-btn');
+    const mosquitoImg = document.getElementById('mosquito-img');
+    const graphImg = document.getElementById('graph-img');
+    const resultInfo = document.getElementById('result-info');
+
+    // === REPLACE WITH THE URL COPIED FROM COLAB NGROK ===
+    const FLASK_SERVER_URL = 'https://tracie-unossified-candis.ngrok-free.dev';
+
+    // Start camera
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: 640, height: 480, facingMode: 'environment' }
+        });
+        video.srcObject = stream;
+        console.log("Camera stream started");
+      } catch (e) {
+        alert('Camera access denied. Please allow camera and reload the page.');
+        console.error('Camera error:', e);
+      }
+    }
+
+    // Capture image and send to backend
+    captureBtn.onclick = async () => {
+      console.log("=== CAPTURE button clicked ===");
+
+      // 1. Draw video to canvas
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 480;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        console.error("Canvas context not available");
+        return;
+      }
+
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // 2. Get base64
+      const imageDataURL = canvas.toDataURL('image/jpeg', 0.95);
+      const base64Data = imageDataURL.split(',')[1];
+      console.log("Base64 length:", base64Data.length);
+
+      if (!base64Data || base64Data.length < 1000) {
+        console.error("Invalid base64 data");
+        resultInfo.innerHTML = "<p>❌ Invalid image capture; try again.</p>";
+        return;
+      }
+
+      // 3. Send to Flask
+      try {
+        const resp = await fetch(FLASK_SERVER_URL + '/classify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ image_b64: base64Data })
+        });
+
+        console.log("Fetch status:", resp.status);
+
+        if (!resp.ok) {
+          const err = await resp.text();
+          console.error("Server error:", err);
+          resultInfo.innerHTML = `<p>❌ Server error: ${resp.status} ${err}</p>`;
+          return;
+        }
+
+        const data = await resp.json();
+        console.log("Received data:", data);
+
+        // 4. Show mosquito image + graph
+        mosquitoImg.src = 'data:image/png;base64,' + data.image_with_box_b64;
+        mosquitoImg.style.display = 'block';
+
+        graphImg.src = 'data:image/png;base64,' + data.plot_b64;
+        graphImg.style.display = 'block';
+
+        // 5. Show species info
+        resultInfo.innerHTML = `
+          <p><b>Most likely species:</b> ${data.top_species}</p>
+          <p><b>Match score:</b> ${data.top_score.toFixed(3)}</p>
+          <p><b>Disease risk:</b> ${data.disease}</p>
+          <p><b>Templates used:</b> ${data.templates_used} images</p>
+        `;
+      } catch (e) {
+        console.error("JS fetch error:", e);
+        resultInfo.innerHTML = `<p>❌ Network / parsing error: ${e.message}</p>`;
+      }
+    };
+
+    startCamera();
+  </script>
+
+</body>
+</html>

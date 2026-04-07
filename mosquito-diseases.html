@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mosquito Species & Diseases</title>
+  <style>
+    :root {
+      --bg-light: #f0f7ff;
+      --bg-dark: #1a3366;
+      --primary: #0066cc;
+      --accent: #ff9800;
+      --danger: #e74c3c;
+      --success: #4caf50;
+      --text-dark: #2c3e50;
+      --text-light: #f0f2f5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, var(--bg-dark), #004080);
+      color: var(--text-light);
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; letter-spacing: 1px; }
+    header p { max-width: 700px; margin: 0 auto; font-size: 1.1rem; opacity: 0.95; }
+    .breadcrumb { margin-bottom: 20px; text-align: center; }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .species-grid { display: grid; gap: 25px; margin-bottom: 30px; }
+    .species-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      border-top: 5px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+    .species-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+    .species-card.malaria { border-top-color: var(--danger); }
+    .species-card.dengue { border-top-color: var(--accent); }
+    .species-card h2 { 
+      font-size: 1.6rem; 
+      margin-bottom: 15px; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px;
+    }
+    .species-card h2.malaria { color: var(--danger); }
+    .species-card h2.dengue { color: var(--accent); }
+    .species-card p { margin-bottom: 15px; font-size: 1.05rem; color: #555; }
+    .species-card ul { margin-left: 20px; margin-bottom: 15px; }
+    .species-card li { margin-bottom: 8px; font-size: 1rem; }
+    .disease-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 4px 2px;
+    }
+    .disease-danger { background: #ffebee; color: var(--danger); }
+    .disease-warning { background: #fff3e0; color: var(--accent); }
+    .prevention { 
+      background: #e8f5e8; 
+      padding: 20px; 
+      border-radius: 10px; 
+      border-left: 5px solid var(--success);
+      margin-top: 20px;
+    }
+    .prevention h4 { color: var(--success); margin-bottom: 10px; }
+    .disclaimer {
+      background: #fff3cd;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #ffc107;
+      margin-top: 30px;
+      font-size: 0.95rem;
+      color: #856404;
+    }
+    footer {
+      text-align: center; 
+      padding: 30px 20px; 
+      color: #7f8c8d; 
+      font-size: 0.95rem;
+    }
+    @media (max-width: 768px) {
+      .species-grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="./index.html">← Back to Home</a>
+    </div>
+
+    <header>
+      <h1>🦟 Major Mosquito Vectors</h1>
+      <p>Learn about the primary mosquito species responsible for disease transmission and how to identify them.</p>
+    </header>
+
+    <div class="species-grid">
+      
+      <!-- Aedes aegypti -->
+      <div class="species-card dengue">
+        <h2>🦟 Aedes aegypti</h2>
+        <p>
+          <strong>Primary Dengue Vector</strong> - Small, dark mosquito with white markings on legs and lyre-shaped silver band on thorax.
+          Active during daytime, especially at dawn and dusk. Breeds in small clean water containers.
+        </p>
+        <div>
+          <h3>Diseases Transmitted:</h3>
+          <span class="disease-badge disease-danger">Dengue Fever</span>
+          <span class="disease-badge disease-danger">Zika Virus</span>
+          <span class="disease-badge disease-warning">Chikungunya</span>
+          <span class="disease-badge disease-warning">Yellow Fever</span>
+        </div>
+        <div class="prevention">
+          <h4>Prevention Tips:</h4>
+          <ul>
+            <li>Eliminate standing water in containers, flower pots, tyres</li>
+            <li>Use mosquito nets and repellents during day</li>
+            <li>Wear long sleeves in outbreak areas</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Anopheles stephensi -->
+      <div class="species-card malaria">
+        <h2>🦟 Anopheles stephensi</h2>
+        <p>
+          <strong>Urban Malaria Vector</strong> - Larger mosquito with spotted wings and resting angle (body angled upward).
+          Active at night, breeds in clean and moderately polluted water.
+        </p>
+        <div>
+          <h3>Diseases Transmitted:</h3>
+          <span class="disease-badge disease-danger">Malaria (Plasmodium falciparum & vivax)</span>
+        </div>
+        <div class="prevention">
+          <h4>Prevention Tips:</h4>
+          <ul>
+            <li>Sleep under insecticide-treated nets</li>
+            <li>Use indoor residual spraying</li>
+            <li>Eliminate breeding sites around homes</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Culex quinquefasciatus -->
+      <div class="species-card">
+        <h2>🦟 Culex quinquefasciatus</h2>
+        <p>
+          <strong>Night Biting Vector</strong> - Holds body parallel to surface when resting. Bands on abdomen.
+          Breeds in polluted water (drains, septic tanks). Active after dusk.
+        </p>
+        <div>
+          <h3>Diseases Transmitted:</h3>
+          <span class="disease-badge disease-warning">Filariasis</span>
+          <span class="disease-badge disease-warning">West Nile Virus</span>
+          <span class="disease-badge disease-warning">Japanese Encephalitis</span>
+        </div>
+        <div class="prevention">
+          <h4>Prevention Tips:</h4>
+          <ul>
+            <li>Improve sanitation and drainage</li>
+            <li>Use bed nets at night</li>
+            <li>Repelents effective after dusk</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠️ Important:</strong> This information is for educational and awareness purposes only.
+      Disease diagnosis and treatment should always be done by qualified medical professionals.
+      Early reporting of suspected mosquito-borne illness symptoms is crucial.
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Mosquito Detection for Disease Prevention &nbsp;•&nbsp;
+    <small>Educational project for public health awareness</small>
+  </footer>
+
+</body>
+</html>
